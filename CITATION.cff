@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article below."
+title: "ABBA: Agent-Based Boiling Analytics"
+type: software
+version: "2.0"
+date-released: 2026-07-29
+license: MIT
+repository-code: "https://github.com/itr-lab-tsukuba/ABBA"
+authors:
+  - family-names: Wang
+    given-names: Jiajun
+    orcid: "https://orcid.org/0009-0005-4860-6145"
+  - family-names: Iwai
+    given-names: Masahiro
+  - family-names: Kaneko
+    given-names: Akiko
+    orcid: "https://orcid.org/0000-0001-5385-4446"
+  - family-names: Shen
+    given-names: Biao
+    orcid: "https://orcid.org/0000-0002-5027-6158"
+preferred-citation:
+  type: article
+  title: "Agent-based modeling of nucleate pool boiling (Parametric study of the effects of nucleation site density and bubble waiting time on heat transfer performance)"
+  authors:
+    - family-names: Wang
+      given-names: Jiajun
+      orcid: "https://orcid.org/0009-0005-4860-6145"
+    - family-names: Iwai
+      given-names: Masahiro
+    - family-names: Kaneko
+      given-names: Akiko
+      orcid: "https://orcid.org/0000-0001-5385-4446"
+    - family-names: Shen
+      given-names: Biao
+      orcid: "https://orcid.org/0000-0002-5027-6158"
+  journal: "Mechanical Engineering Letters"
+  year: 2026
+  volume: 12
+  start: "26-00412"
+  doi: "10.1299/mel.26-00412"

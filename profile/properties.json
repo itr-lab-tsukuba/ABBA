@@ -1,0 +1,151 @@
+{
+    "parameters": {
+        "condition": {
+            "environment": {
+                "pressure": 101300.0,
+                "gravity": 9.81,
+                "T_0": 373.15
+            },
+            "temperature_sweep": {
+                "T_w_start": 378.15,
+                "T_w_interval": 1.625,
+                "T_n": 9
+            },
+            "nucleation_departure": {
+                "CA": 1.4922565104551517,
+                "initial_bubble_radius": 5e-06,
+                "nucleation_exclusion_departure_frac": 0.9,
+                "nucleation_exclusion_radius_factor": 1.0,
+                "coalescence_near_departure_frac": 0.9,
+                "merge_transition_coefficient": 1.0,
+                "hibiki_lambda": 1.2e-06
+            },
+            "substrate_recovery": {
+                "k_s": 398.0,
+                "alpha_s": 0.0001154,
+                "Cw_recovery": 4.5,
+                "tau_w_recovery_scale": 0.08
+            },
+            "convection_quench": {
+                "length": 0.03,
+                "Area_of_influence": 1.5,
+                "quench_flux_coefficient": 1.0
+            },
+            "microlayer_evaporation": {
+                "microlayer_thickness_factor": 0.00443,
+                "f_table_DeltaT": [
+                    5.6,
+                    15.0
+                ],
+                "f_table_f": [
+                    0.14,
+                    0.105
+                ],
+                "accomodation_factor": 0.03,
+                "growth_depletion_tc": 0.00018,
+                "growth_ratchet_gate": 0.9,
+                "growth_depletion_tc_anchor_rd": 0.0014,
+                "growth_depletion_tc_anchor_DeltaT": 7.4
+            }
+        },
+        "vapor": {
+            "density": 0.5977,
+            "gas_constant_specific": 461.5
+        },
+        "liquid": {
+            "density": 958.37,
+            "viscosity": 0.0002818,
+            "thermal_conductivity": 0.679,
+            "specific_heat_capacity": 4215.6,
+            "thermal_expansion_coefficient": 0.0007506,
+            "thermal_diffusivity": 1.6029934044848355e-07,
+            "surface_tension": 0.05892,
+            "saturation_temperature": 373.15,
+            "latent_heat_of_vaporization": 2256440.0,
+            "Prandtl_number": 1.75
+        }
+    },
+    "calculation_domain": {
+        "maximum_diameter": 0.07
+    },
+    "calculation_setup": {
+        "total_duration": 0.5,
+        "time_step": 5e-06,
+        "variance_waiting_time": 10,
+        "variance_departure_size": 5,
+        "factor_of_bubble_number": 1.0,
+        "factor_of_departure_size": 1.0,
+        "loop_number": 5,
+        "single_site_center": false
+    },
+    "random_setup": {
+        "seed_label": "abbatsukuba",
+        "master_seed": 0,
+        "generator": "twister"
+    },
+    "convergence_setup": {
+        "check_interval_frames": 20,
+        "min_time_frac": 0.4,
+        "min_cycles_per_site": 3.0
+    },
+    "postprocessing_setup": {
+        "save_active_bubble_data": true,
+        "active_bubble_data_write_interval": 1000,
+        "save_site_fate_summary": true,
+        "save_merge_log": false
+    },
+    "bubble_radius": [
+        0,
+        0.07,
+        0.461,
+        0.613,
+        0.708,
+        0.786,
+        0.839,
+        0.888,
+        0.924,
+        0.945,
+        0.956,
+        0.97,
+        0.983,
+        0.994,
+        0.996,
+        1.0
+    ],
+    "microlayer_radius": [
+        0,
+        0.036,
+        0.256,
+        0.374,
+        0.408,
+        0.412,
+        0.408,
+        0.393,
+        0.37,
+        0.328,
+        0.268,
+        0.228,
+        0.201,
+        0.129,
+        0.053,
+        0
+    ],
+    "dryout_radius": [
+        0,
+        0.006,
+        0.017,
+        0.044,
+        0.072,
+        0.097,
+        0.112,
+        0.127,
+        0.15,
+        0.18,
+        0.214,
+        0.228,
+        0.201,
+        0.129,
+        0.053,
+        0
+    ]
+}
