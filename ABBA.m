@@ -1,5 +1,5 @@
 % ABBA - Agent-Based Boiling Analytics
-% Version 2.0
+% Version 2.7
 % Copyright (c) 2024-2026 The ABBA authors.
 % Authors: Jiajun Wang, Masahiro Iwai, Akiko Kaneko, Biao Shen
 %
@@ -212,11 +212,8 @@ for attempt_index = base_attempt:(base_attempt + loop_number - 1)
         condition.growth_depletion_tc_eff = condition.growth_depletion_tc * ...
             (r_max_mean / DeltaT) / (condition.growth_depletion_tc_anchor_rd / dT_ref);
 
-        % Prefactor of the merge transition time, Eq. (14), and its cap
-        % (the value of Eq. (14) for R_red equal to the mean departure radius).
+        % Prefactor of the merge transition time, Eq. (14).
         condition.merge_tau_K   = sqrt(liquid.density / liquid.surface_tension);
-        condition.merge_tau_max = condition.merge_transition_coefficient * ...
-                                  condition.merge_tau_K * r_max_mean^1.5;
         r_min = critical_radius(DeltaT,condition,liquid,vapor);
         r_quenching = quenching_radius(r_max_mean,condition);
         N_b = number_of_bubbles(DeltaT,r_min,cal_setup,cal_domain,condition,vapor,liquid);
@@ -365,8 +362,16 @@ for attempt_index = base_attempt:(base_attempt + loop_number - 1)
                         growth_time_ave, microlayer_time_ave, t_w_mean, cal_setup, r_max_mean);
                 end
 
+                bm_before = bubble_merger;
                 [r, data, bubble_merger] = ...
                     coalescence_delay(r, data, i, r_max_mean, t, f_micro, f_dry, bubble_merger, condition);
+                % A merged bubble that has reached its departure radius
+                % departs in the same timestep.
+                if bubble_merger > bm_before && data.site_status(i) == 1 ...
+                        && r.eq_new(i) >= r.departure(i)
+                    [data, r, bubble_cycles, growth_time_ave, microlayer_time_ave] = departure(data, r, i, t, bubble_cycles, ...
+                        growth_time_ave, microlayer_time_ave, t_w_mean, cal_setup, r_max_mean);
+                end
             end
 
             % Wall heat transfer.

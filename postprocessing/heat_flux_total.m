@@ -1,5 +1,5 @@
 % ABBA - Agent-Based Boiling Analytics
-% Version 2.0
+% Version 2.7
 % Copyright (c) 2024-2026 The ABBA authors.
 % Authors: Jiajun Wang, Masahiro Iwai, Akiko Kaneko, Biao Shen
 %
@@ -10,8 +10,7 @@ function [Q_fc, Q_ml, Q_q, A_fc_ratio, q_ave, A_q_ratio, A_b_ratio] = ...
 % HEAT_FLUX_TOTAL  Wall heat-transfer rates and area partition at time t.
 %   Quenching flux of each departure event, Eqs. (23)-(25); area partition
 %   between bubble footprints, quenching discs (age priority) and free
-%   wall with random overlap (version 2.0, see below); natural
-%   convection, Eqs. (16)-(18); microlayer,
+%   wall, Eqs. (26)-(31); natural convection, Eqs. (16)-(18); microlayer,
 %   Eq. (22) assembled by Eq. (32); quenching, Eq. (33); total, Eq. (34).
 %   Inputs:  h_fc  natural-convection coefficient [W/m^2/K]
 %            h_ev  evaporation coefficient [W/m^2/K]
@@ -52,30 +51,22 @@ function [Q_fc, Q_ml, Q_q, A_fc_ratio, q_ave, A_q_ratio, A_b_ratio] = ...
         A_b = A_b + pi * r.base(j)^2;
     end
 
-    % Area partition (version 2.0): bubble footprints and quenching discs
-    % are laid on the heater with random (Poisson) overlap. The footprints
-    % are laid first, and their mutual overlap scales the microlayer heat
-    % by phi_b = A_b / A_b_raw; the quenching discs follow from the
-    % youngest to the oldest event.
-    A_free = A_total;
+    % Area partition, Eqs. (27)-(31): bubble footprints are mutually
+    % exclusive; quenching discs are laid on the remaining wall from the
+    % youngest to the oldest event with random overlap.
     A_b_raw = A_b;
-    A_pois = A_b_raw + A_q_single;
-    if A_pois > 0
-        lam_pois = A_pois / A_free;
-        A_fc = A_free * exp(-lam_pois);
-    else
-        A_fc = A_free;
-    end
-    A_b = A_free * (1 - exp(-A_b_raw / A_free));
-    share_ml = 1; if A_b_raw > 0, share_ml = A_b / A_b_raw; end
-    if isempty(agp_a)
+    A_b = min(A_b_raw, A_total);
+    share_ml = 1; if A_b_raw > A_total, share_ml = A_total / A_b_raw; end
+    A_pl = A_total - A_b;
+    if A_pl > 0, A_fc = A_pl * exp(-A_q_single / A_pl); else, A_fc = 0; end
+    if isempty(agp_a) || A_pl <= 0
         Q_q = 0; A_q = 0;
     else
         [~, agp_ord] = sort(agp_age);
         a_srt = agp_a(agp_ord);
-        c_hi  = A_b_raw + cumsum(a_srt);
-        c_lo  = [A_b_raw, c_hi(1:end-1)];
-        A_eff = A_free * (exp(-c_lo/A_free) - exp(-c_hi/A_free));
+        c_hi  = cumsum(a_srt);
+        c_lo  = [0, c_hi(1:end-1)];
+        A_eff = A_pl * (exp(-c_lo/A_pl) - exp(-c_hi/A_pl));
         Q_q = sum(agp_q(agp_ord) .* A_eff);
         A_q = sum(A_eff);
     end

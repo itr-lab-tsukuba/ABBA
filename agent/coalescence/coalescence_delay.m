@@ -1,5 +1,5 @@
 % ABBA - Agent-Based Boiling Analytics
-% Version 2.0
+% Version 2.7
 % Copyright (c) 2024-2026 The ABBA authors.
 % Authors: Jiajun Wang, Masahiro Iwai, Akiko Kaneko, Biao Shen
 %
@@ -37,6 +37,7 @@ function [r, data, bubble_merger] = coalescence_delay( ...
         if valid
             d0 = hypot(data.x_site(i) - data.x_site(j0), ...
                        data.y_site(i) - data.y_site(j0));
+            d0 = hypot(d0, data.h(i) - data.h(j0));
             in_contact = d0 < (r.b(i) + r.b(j0));
         end
 
@@ -72,8 +73,9 @@ function [r, data, bubble_merger] = coalescence_delay( ...
         if j <= i,                   continue; end
         if data.site_status(j) ~= 1, continue; end
 
-        % Contact: horizontal distance between the bubble centres.
+        % Contact: distance between sphere centres (x, y, h).
         dist = hypot(xi - data.x_site(j), yi - data.y_site(j));
+        dist = hypot(dist, data.h(i) - data.h(j));
         if dist >= (r.b(i) + r.b(j)), continue; end
 
         if r.b(i) >= near_dep_frac * r.departure(i) || ...
@@ -104,17 +106,13 @@ end
 function tau = local_merge_tau(Ri, Rj, cond)
 % Merge transition time, Eq. (14):
 %   tau = C_merge * sqrt(rho_l/sigma) * R_red^1.5,  R_red = Ri*Rj/(Ri+Rj).
-%   Returns 0 (immediate merge) when C_merge <= 0. Capped at
-%   merge_tau_max, the value for R_red equal to the mean departure radius.
+%   Returns 0 (immediate merge) when C_merge <= 0.
     C = cond.merge_transition_coefficient;
     if C <= 0
         tau = 0; return;
     end
     Rred = (Ri * Rj) / max(Ri + Rj, eps);
     tau  = C * cond.merge_tau_K * Rred^1.5;
-    if cond.merge_tau_max > 0
-        tau = min(tau, cond.merge_tau_max);
-    end
 end
 
 function data = local_clear_pending(data, k)
@@ -126,10 +124,9 @@ function data = local_clear_pending(data, k)
 end
 
 function [r, data, bubble_merger] = local_commit_pairwise(surv, ret, r, data, f_micro, f_dry, t, bubble_merger)
-% Merge of two attached bubbles, Eq. (15), with the merged equivalent
-% radius capped at 0.95 of the departure radius. The merged bubble keeps
-% index surv at the mass-weighted centroid; ret is retired and its site
-% starts a new waiting period.
+% Volume-conserving merge of two attached bubbles, Eq. (15). The merged
+% bubble keeps index surv at the mass-weighted centroid; ret is retired
+% and its site starts a new waiting period.
     xi = data.x_site(surv); yi = data.y_site(surv);
 
     new_r_max = max(r.departure(surv), r.departure(ret));
@@ -143,8 +140,6 @@ function [r, data, bubble_merger] = local_commit_pairwise(surv, ret, r, data, f_
             hypot(xi - data.x_site(ret), yi - data.y_site(ret)), ...
             data.h(surv) - data.h(ret), r.t_g(surv)];
     end
-    % The merge log above records the uncapped radius (r_eq_full).
-    new_r_eq  = min(new_r_eq, 0.95 * new_r_max);
     new_r_ml  = new_r_max * f_micro(new_r_eq / new_r_max);
     new_r_dry = new_r_max * f_dry(new_r_eq / new_r_max);
     new_r_base = max(min(max(new_r_ml, new_r_dry), new_r_eq), 0);

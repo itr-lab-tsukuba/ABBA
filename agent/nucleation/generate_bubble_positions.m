@@ -1,5 +1,5 @@
 % ABBA - Agent-Based Boiling Analytics
-% Version 2.0
+% Version 2.7
 % Copyright (c) 2024-2026 The ABBA authors.
 % Authors: Jiajun Wang, Masahiro Iwai, Akiko Kaneko, Biao Shen
 %

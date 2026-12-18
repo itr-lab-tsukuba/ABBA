@@ -14,11 +14,11 @@
             "nucleation_departure": {
                 "CA": 1.4922565104551517,
                 "initial_bubble_radius": 5e-06,
-                "nucleation_exclusion_departure_frac": 0.9,
+                "nucleation_exclusion_departure_frac": 0.0,
                 "nucleation_exclusion_radius_factor": 1.0,
-                "coalescence_near_departure_frac": 0.9,
+                "coalescence_near_departure_frac": 1.0,
                 "merge_transition_coefficient": 1.0,
-                "hibiki_lambda": 1.2e-06
+                "hibiki_lambda": 1.3e-06
             },
             "substrate_recovery": {
                 "k_s": 398.0,
@@ -27,12 +27,12 @@
                 "tau_w_recovery_scale": 0.08
             },
             "convection_quench": {
-                "length": 0.03,
-                "Area_of_influence": 1.5,
+                "length": 0.07,
+                "Area_of_influence": 1.4,
                 "quench_flux_coefficient": 1.0
             },
             "microlayer_evaporation": {
-                "microlayer_thickness_factor": 0.00443,
+                "microlayer_thickness_factor": 0.00446,
                 "f_table_DeltaT": [
                     5.6,
                     15.0
@@ -75,7 +75,7 @@
         "variance_departure_size": 5,
         "factor_of_bubble_number": 1.0,
         "factor_of_departure_size": 1.0,
-        "loop_number": 5,
+        "loop_number": 10,
         "single_site_center": false
     },
     "random_setup": {
@@ -85,8 +85,8 @@
     },
     "convergence_setup": {
         "check_interval_frames": 20,
-        "min_time_frac": 0.4,
-        "min_cycles_per_site": 3.0
+        "min_time_frac": 1.0,
+        "min_cycles_per_site": 0.0
     },
     "postprocessing_setup": {
         "save_active_bubble_data": true,
