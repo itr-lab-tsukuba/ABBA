@@ -8,10 +8,10 @@ every timestep.
 
 This repository holds two versions, each under its own tag:
 
-| Tag | Used in |
-|---|---|
-| `v2.7` (this version) | J. Wang, M. Iwai, A. Kaneko, B. Shen, A bubble-agent framework for nucleate pool boiling with a traceable chain from individual bubble events to the wall heat flux, *International Journal of Heat and Mass Transfer* (2026) 130028, https://doi.org/10.1016/j.ijheatmasstransfer.2026.130028 |
-| `v2.0` | J. Wang, M. Iwai, A. Kaneko, B. Shen, Agent-based modeling of nucleate pool boiling (Parametric study of the effects of nucleation site density and bubble waiting time on heat transfer performance), *Mechanical Engineering Letters* 12 (2026) 26-00412, https://doi.org/10.1299/mel.26-00412 |
+| Tag | Used in | Archive |
+|---|---|---|
+| `v2.7` (this version) | J. Wang, M. Iwai, A. Kaneko, B. Shen, A bubble-agent framework for nucleate pool boiling with a traceable chain from individual bubble events to the wall heat flux, *International Journal of Heat and Mass Transfer* 277 (2027) 130028, https://doi.org/10.1016/j.ijheatmasstransfer.2026.130028 | https://doi.org/10.5281/zenodo.25368512 |
+| `v2.0` | J. Wang, M. Iwai, A. Kaneko, B. Shen, Agent-based modeling of nucleate pool boiling (Parametric study of the effects of nucleation site density and bubble waiting time on heat transfer performance), *Mechanical Engineering Letters* 12 (2026) 26-00412, https://doi.org/10.1299/mel.26-00412 | https://doi.org/10.5281/zenodo.25368505 |
 
 The code contains the parts that the calculations of these articles use. Comments
 are in English, and each file starts with a short description and the equation
@@ -75,4 +75,5 @@ of Tsukuba).
 
 ## Citation
 
-Please cite the article that used the version you run; see `CITATION.cff`.
+Please cite the article that used the version you run; see the table above and
+`CITATION.cff`. To refer to the code itself, use the Zenodo DOI of that version.

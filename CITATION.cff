@@ -3,6 +3,7 @@ message: "If you use this software, please cite the article below."
 title: "ABBA: Agent-Based Boiling Analytics"
 type: software
 version: "2.7"
+doi: "10.5281/zenodo.25368512"
 date-released: 2026-11-03
 license: MIT
 repository-code: "https://github.com/itr-lab-tsukuba/ABBA"
@@ -34,6 +35,7 @@ preferred-citation:
       given-names: Biao
       orcid: "https://orcid.org/0000-0002-5027-6158"
   journal: "International Journal of Heat and Mass Transfer"
-  year: 2026
+  year: 2027
+  volume: 277
   start: 130028
   doi: "10.1016/j.ijheatmasstransfer.2026.130028"
